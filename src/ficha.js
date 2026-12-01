@@ -11,6 +11,7 @@ import { nombreMostrado } from './capas/ficcion.js';
 import { enlaceYoutube, formatearTiempo, tramosDeEntidad } from './recorrido.js';
 import { t as tr, texto } from './i18n.js';
 import { avisar } from './telemetria.js';
+import { modoPelicula } from './modo.js';
 
 const etiquetaTipo = (tipo) => tr(`tipo.${tipo}`);
 const etiquetaFaccion = (f) => (f === 'ninguna' ? '—' : tr(`faccion.${f}`));
@@ -117,7 +118,10 @@ export class Ficha {
         tiempo.textContent = entero ? tr('ficha.todoElEpisodio') : tr('ficha.tramo', { desde: formatearTiempo(tramo.dentroDesde), hasta: formatearTiempo(tramo.dentroHasta) });
         const linea = document.createElement('span');
         const nota = texto(tramo.nota);
-        linea.textContent = tr('ficha.episodio', { n: tramo.episodio, titulo: texto(ep.titulo) }) + (nota ? `. ${nota[0].toUpperCase()}${nota.slice(1)}` : '');
+        // En el mapa de la película no hay episodios: la línea es sólo la nota.
+        const cabeza = modoPelicula ? '' : tr('ficha.episodio', { n: tramo.episodio, titulo: texto(ep.titulo) });
+        const notaMayus = nota ? `${nota[0].toUpperCase()}${nota.slice(1)}` : '';
+        linea.textContent = [cabeza, notaMayus].filter(Boolean).join('. ');
         b.append(tiempo, linea);
         b.addEventListener('click', () => this._irA(tramo.desde));
         fila.append(b);

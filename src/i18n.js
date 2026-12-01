@@ -20,6 +20,8 @@ function detectar() {
 
 export const idioma = typeof window !== 'undefined' ? detectar() : 'es';
 
+import { modoPelicula } from './modo.js';
+
 const DICC = {
   es: {
     titulo: 'Upriver',
@@ -74,6 +76,12 @@ const DICC = {
     'ficha.episodio': 'Episodio {n}, {titulo}',
     'ficha.ver': 'Ver',
     'ficha.ver.titulo': 'Ver este momento en YouTube',
+    'quipu.play@pelicula': 'Reproducir el recorrido de la película',
+    'quipu.minuto@pelicula': 'Minuto de la película',
+    'quipu.ver@pelicula': 'Ver la película aquí',
+    'quipu.ver.titulo@pelicula': 'Abre la película en YouTube en este segundo',
+    'quipu.episodio@pelicula': '{titulo}',
+    'ficha.enLaSerie@pelicula': 'En la película',
     'ficha.soloEn': 'solo en {estacion}',
     'ficha.provisional': 'sitio provisional',
     'tipo.asentamiento': 'Asentamiento',
@@ -149,6 +157,12 @@ const DICC = {
     'ficha.episodio': 'Episode {n}, {titulo}',
     'ficha.ver': 'Watch',
     'ficha.ver.titulo': 'Watch this moment on YouTube',
+    'quipu.play@pelicula': 'Play the journey of the film',
+    'quipu.minuto@pelicula': 'Minute of the film',
+    'quipu.ver@pelicula': 'Watch the film here',
+    'quipu.ver.titulo@pelicula': 'Opens the film on YouTube at this second',
+    'quipu.episodio@pelicula': '{titulo}',
+    'ficha.enLaSerie@pelicula': 'In the film',
     'ficha.soloEn': 'only at {estacion}',
     'ficha.provisional': 'provisional site',
     'tipo.asentamiento': 'Settlement',
@@ -225,6 +239,12 @@ const DICC = {
     'ficha.episodio': '{n}. atala, {titulo}',
     'ficha.ver': 'Ikusi',
     'ficha.ver.titulo': 'Ikusi une hau YouTuben',
+    'quipu.play@pelicula': 'Erreproduzitu filmaren ibilbidea',
+    'quipu.minuto@pelicula': 'Filmaren minutua',
+    'quipu.ver@pelicula': 'Ikusi filma hemen',
+    'quipu.ver.titulo@pelicula': 'Filma YouTuben irekitzen du segundo honetan',
+    'quipu.episodio@pelicula': '{titulo}',
+    'ficha.enLaSerie@pelicula': 'Filmean',
     'ficha.soloEn': 'soilik {estacion}',
     'ficha.provisional': 'behin-behineko lekua',
     'tipo.asentamiento': 'Kokalekua',
@@ -251,7 +271,9 @@ const DICC = {
 
 /** Cadena de interfaz en la lengua activa, con castellano de respaldo y {parámetros}. */
 export function t(clave, params = {}) {
-  let s = DICC[idioma]?.[clave] ?? DICC.es[clave] ?? clave;
+  // En el mapa de la película, `clave@pelicula` manda si existe (pelicula.js).
+  const p = modoPelicula ? `${clave}@pelicula` : null;
+  let s = (p && (DICC[idioma]?.[p] ?? DICC.es[p])) ?? DICC[idioma]?.[clave] ?? DICC.es[clave] ?? clave;
   for (const [k, v] of Object.entries(params)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
 }

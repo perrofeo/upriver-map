@@ -1,0 +1,308 @@
+{
+ "_comentario": "Generado por mapa/scripts/minutaje_pelicula.py: segundo de la PELÍCULA (v3 cartel) de cada aparición, por comparación de imágenes con los másters publicados de los episodios. Clave: id del lugar; valor: una entrada por aparición, en el mismo orden, con desde/hasta en segundos de la película, o null si no está.",
+ "pelicula": "pelicula/master/v3_cartel/UPRIVER_PELICULA_v3_master.mp4",
+ "duracion": 2660.5,
+ "generado": "2026-12-01",
+ "apariciones": {
+  "tres-gargantas": [
+   {
+    "desde": 425.0,
+    "hasta": 569.5,
+    "cobertura": 0.73
+   },
+   {
+    "desde": 857.0,
+    "hasta": 1096.5,
+    "cobertura": 0.92
+   },
+   {
+    "desde": 1098.0,
+    "hasta": 1335.0,
+    "cobertura": 0.86
+   },
+   {
+    "desde": 1334.0,
+    "hasta": 1548.0,
+    "cobertura": 0.96
+   }
+  ],
+  "colinas": [
+   {
+    "desde": 857.0,
+    "hasta": 1096.5,
+    "cobertura": 0.92
+   },
+   {
+    "desde": 1098.0,
+    "hasta": 1335.0,
+    "cobertura": 0.86
+   }
+  ],
+  "palafito": [
+   {
+    "desde": 445.0,
+    "hasta": 569.5,
+    "cobertura": 0.92
+   },
+   {
+    "desde": 616.0,
+    "hasta": 626.0,
+    "cobertura": 1.0
+   },
+   {
+    "desde": 2559.0,
+    "hasta": 2624.0,
+    "cobertura": 0.99
+   }
+  ],
+  "poblado": [
+   {
+    "desde": 10.0,
+    "hasta": 36.0,
+    "cobertura": 1.0
+   },
+   {
+    "desde": 425.0,
+    "hasta": 445.0,
+    "cobertura": 1.0
+   }
+  ],
+  "comunidad": [
+   {
+    "desde": 1344.0,
+    "hasta": 1544.0,
+    "cobertura": 1.0
+   },
+   {
+    "desde": 2522.0,
+    "hasta": 2536.0,
+    "cobertura": 0.89
+   }
+  ],
+  "ciudad": [
+   {
+    "desde": 1098.0,
+    "hasta": 1335.0,
+    "cobertura": 0.86
+   },
+   {
+    "desde": 1573.0,
+    "hasta": 1783.0,
+    "cobertura": 1.0
+   },
+   {
+    "desde": 2359.0,
+    "hasta": 2404.5,
+    "cobertura": 0.51
+   }
+  ],
+  "hanan": [
+   {
+    "desde": 1648.0,
+    "hasta": 1688.0,
+    "cobertura": 1.0
+   }
+  ],
+  "chaupin": [
+   {
+    "desde": 1653.0,
+    "hasta": 1683.0,
+    "cobertura": 1.0
+   }
+  ],
+  "urin": [
+   {
+    "desde": 1688.0,
+    "hasta": 1708.0,
+    "cobertura": 0.97
+   },
+   {
+    "desde": 2374.0,
+    "hasta": 2404.5,
+    "cobertura": 0.47
+   }
+  ],
+  "territorio-imperio": [
+   {
+    "desde": 1334.0,
+    "hasta": 1548.0,
+    "cobertura": 0.96
+   },
+   {
+    "desde": 1548.0,
+    "hasta": 1816.0,
+    "cobertura": 0.9
+   },
+   {
+    "desde": 2502.0,
+    "hasta": 2640.0,
+    "cobertura": 0.45
+   }
+  ],
+  "campamento-minero": [
+   {
+    "desde": 716.0,
+    "hasta": 836.0,
+    "cobertura": 0.99
+   },
+   {
+    "desde": 2542.0,
+    "hasta": 2559.0,
+    "cobertura": 0.97
+   }
+  ],
+  "frontera": [
+   {
+    "desde": 1548.0,
+    "hasta": 1816.0,
+    "cobertura": 0.9
+   }
+  ],
+  "gran-rio-norte": [
+   {
+    "desde": 10.0,
+    "hasta": 152.5,
+    "cobertura": 0.95
+   },
+   {
+    "desde": 158.0,
+    "hasta": 425.0,
+    "cobertura": 0.91
+   }
+  ],
+  "barco": [
+   {
+    "desde": 140.0,
+    "hasta": 152.5,
+    "cobertura": 0.69
+   },
+   {
+    "desde": 158.0,
+    "hasta": 425.0,
+    "cobertura": 0.91
+   },
+   {
+    "desde": 1548.0,
+    "hasta": 1816.0,
+    "cobertura": 0.9
+   }
+  ],
+  "peces-muertos": [
+   {
+    "desde": 106.0,
+    "hasta": 140.0,
+    "cobertura": 1.0
+   }
+  ],
+  "rapidos": [
+   {
+    "desde": 691.0,
+    "hasta": 716.0,
+    "cobertura": 1.0
+   }
+  ],
+  "sitio-ritual": [
+   null,
+   null
+  ],
+  "humo-horizonte": [
+   null
+  ],
+  "rio-grande": [
+   {
+    "desde": 10.0,
+    "hasta": 152.5,
+    "cobertura": 0.95
+   },
+   {
+    "desde": 158.0,
+    "hasta": 425.0,
+    "cobertura": 0.91
+   },
+   {
+    "desde": 425.0,
+    "hasta": 569.5,
+    "cobertura": 0.73
+   },
+   {
+    "desde": 626.0,
+    "hasta": 676.0,
+    "cobertura": 1.0
+   },
+   {
+    "desde": 836.0,
+    "hasta": 858.0,
+    "cobertura": 0.55
+   },
+   {
+    "desde": 1334.0,
+    "hasta": 1344.0,
+    "cobertura": 1.0
+   },
+   null,
+   {
+    "desde": 1548.0,
+    "hasta": 1573.0,
+    "cobertura": 1.0
+   },
+   {
+    "desde": 1783.0,
+    "hasta": 1816.0,
+    "cobertura": 0.54
+   },
+   {
+    "desde": 2509.0,
+    "hasta": 2522.0,
+    "cobertura": 0.77
+   },
+   {
+    "desde": 2536.0,
+    "hasta": 2542.0,
+    "cobertura": 1.0
+   }
+  ],
+  "cano-del-poblado": [
+   {
+    "desde": 36.0,
+    "hasta": 80.0,
+    "cobertura": 1.0
+   },
+   {
+    "desde": 582.0,
+    "hasta": 615.5,
+    "cobertura": 0.8
+   },
+   {
+    "desde": 2502.0,
+    "hasta": 2640.0,
+    "cobertura": 0.45
+   }
+  ],
+  "tuneles-naturales": [
+   {
+    "desde": 80.0,
+    "hasta": 106.0,
+    "cobertura": 0.92
+   }
+  ],
+  "desvio-rapidos": [
+   {
+    "desde": 676.0,
+    "hasta": 691.0,
+    "cobertura": 1.0
+   }
+  ],
+  "cano-tres-gargantas": [
+   {
+    "desde": 857.0,
+    "hasta": 1096.5,
+    "cobertura": 0.92
+   },
+   {
+    "desde": 1334.0,
+    "hasta": 1548.0,
+    "cobertura": 0.96
+   }
+  ]
+ }
+}

@@ -28,9 +28,10 @@ import imperioRaw from './data/upriver/imperio.geojson?raw';
 import accidentesRaw from './data/upriver/accidentes.geojson?raw';
 import localizacionesRaw from './data/upriver/localizaciones.geojson?raw';
 import hidrografiaRaw from './data/upriver/hidrografia.geojson?raw';
+import { modoPelicula, aplicarPelicula } from './pelicula.js';
 
 /** Capas de ficción, en el orden del panel. */
-const CAPAS_FICCION = [
+const CAPAS_FICCION_BASE = [
   { id: 'hidrografia', icono: '≈', geojson: hidrografiaRaw },
   { id: 'rutas', icono: '〜', geojson: rutasRaw },
   { id: 'imperio', icono: '▲', geojson: imperioRaw },
@@ -38,6 +39,11 @@ const CAPAS_FICCION = [
   { id: 'accidentes', icono: '≋', geojson: accidentesRaw },
   { id: 'localizaciones', icono: '◦', geojson: localizacionesRaw },
 ].map((c) => ({ ...c, nombre: t(`capa.${c.id}`) }));
+
+// El mapa de la película (pelicula.js): la película como único episodio, sin su último acto.
+const { episodios: EPISODIOS, capas: CAPAS } = modoPelicula
+  ? aplicarPelicula(episodiosJson, CAPAS_FICCION_BASE)
+  : { episodios: episodiosJson, capas: CAPAS_FICCION_BASE };
 
 // Cero servicios de terceros: sin token de ion no hay ninguna llamada a Cesium ion.
 Cesium.Ion.defaultAccessToken = '';
@@ -119,7 +125,7 @@ async function init() {
 
     const capas = new GestorCapas(viewer);
     const colecciones = {};
-    for (const def of CAPAS_FICCION) {
+    for (const def of CAPAS) {
       colecciones[def.id] = JSON.parse(def.geojson);
       capas.register(crearCapaFiccion({ ...def, geojson: colecciones[def.id] }));
     }
@@ -141,8 +147,8 @@ async function init() {
 
     const interfaz = montarInterfaz({
       viewer, basemap, estilos, capas, enlace, director,
-      episodios: episodiosJson.episodios,
-      duracion: episodiosJson.duracion,
+      episodios: EPISODIOS.episodios,
+      duracion: EPISODIOS.duracion,
       poses,
     });
 
@@ -157,14 +163,14 @@ async function init() {
         styleParams: compartido.styleParams ? { [compartido.style]: compartido.styleParams } : null,
       });
       if (compartido.estacion !== null) interfaz.setEstacion(compartido.estacion);
-      const visibles = compartido.capas || CAPAS_FICCION.map((c) => c.id);
+      const visibles = compartido.capas || CAPAS.map((c) => c.id);
       for (const id of visibles) await capas.setEnabled(id, true, { origin: 'share-restore' });
       // La t se coloca sin mover la cámara: manda la cámara del enlace.
       if (compartido.t !== null) interfaz.setTiempo(compartido.t, { moverCamara: !compartido.camera });
       await enlace.aplicarCamara(compartido.camera, { duracion: 0 });
       if (compartido.seleccion) interfaz.seleccionar(compartido.seleccion);
     } else {
-      for (const def of CAPAS_FICCION) await capas.setEnabled(def.id, true, { origin: 'programmatic' });
+      for (const def of CAPAS) await capas.setEnabled(def.id, true, { origin: 'programmatic' });
       interfaz.setTiempo(0, { moverCamara: false });
       // Arranque: el continente con el imperio dibujado, y de ahí al río.
       interfaz.verImperio({ duracion: 0 });
@@ -176,7 +182,7 @@ async function init() {
     // Modo autor: herramientas de corrección del mundo, solo con ?autor.
     let autor = null;
     if (modoAutor) {
-      autor = montarAutor({ viewer, capas, interfaz, estilos, episodios: episodiosJson.episodios, poses, colecciones });
+      autor = montarAutor({ viewer, capas, interfaz, estilos, episodios: EPISODIOS.episodios, poses, colecciones });
       interfaz.alSeleccionar = () => autor.pintar();
       autor.pintar();
     }
