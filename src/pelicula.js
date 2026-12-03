@@ -1,7 +1,7 @@
 /**
  * pelicula.js — el mapa de la PELÍCULA (v3 cartel, 44:20) en lugar del de la serie.
  *
- * Interruptor del día D: `PELICULA.youtubeId`, en modo.js. Vacío = el mapa sigue siendo el de la serie. Con el id, el mapa
+ * Interruptor del día D: `PELICULA.youtubeId`, en modo.js. Vacío = el mapa de la película sin enlaces (03.12; antes, el de la serie). Con el id, el mapa
  * pasa a la película: una sola línea de tiempo (la película), cada lugar enlaza a su minuto en ella.
  * Para revisarlo antes de D: `?modo=pelicula` (sin enlaces a YouTube mientras no haya id). `?modo=serie` fuerza
  * el de la serie.

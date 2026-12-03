@@ -8,5 +8,6 @@ export const PELICULA = {
 
 const modoUrl = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('modo') : null;
 
-/** Mapa de la película: con el id (día D) o, para revisarlo antes, con `?modo=pelicula`. `?modo=serie` lo fuerza. */
-export const modoPelicula = modoUrl === 'pelicula' || (PELICULA.youtubeId !== '' && modoUrl !== 'serie');
+/** Mapa de la película, siempre (03.12, Igor: el de la serie cuenta el último acto): antes del día D, sin enlaces; con el id,
+ * cada lugar enlaza a su minuto. El de la serie sólo con `?modo=serie`. */
+export const modoPelicula = modoUrl !== 'serie';
